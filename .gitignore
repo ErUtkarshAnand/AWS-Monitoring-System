@@ -1,0 +1,4 @@
+aws_config.py
+monitor-key.pem
+__pycache__/
+*.pyc

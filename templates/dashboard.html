@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AWS Dashboard</title>
+
+<link rel="stylesheet"
+href="{{url_for('static',filename='style.css')}}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<meta http-equiv="refresh" content="5">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg"
+class="logo">
+
+<h1>AWS Cloud Monitoring Dashboard</h1>
+
+<p>Real-Time EC2 Monitoring and Auto Scaling System</p>
+
+</div>
+
+
+<div class="dashboard">
+
+<div class="card">
+
+<i class="fa-solid fa-microchip icon"></i>
+
+<h2>CPU Usage</h2>
+
+<h1 class="cpu">
+
+{{cpu}}%
+
+</h1>
+
+<progress value="{{cpu}}" max="100"></progress>
+
+<p>
+
+{% if cpu >70 %}
+High Load ⚠️
+{% else %}
+Normal ✅
+{% endif %}
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<i class="fa-solid fa-download icon"></i>
+
+<h2>Network In</h2>
+
+<h1 class="value">
+
+{{network_in}}
+
+</h1>
+
+</div>
+
+
+<div class="card">
+
+<i class="fa-solid fa-upload icon"></i>
+
+<h2>Network Out</h2>
+
+<h1 class="value">
+
+{{network_out}}
+
+</h1>
+
+</div>
+
+
+<div class="card">
+
+<i class="fa-solid fa-server icon"></i>
+
+<h2>Instance Status</h2>
+
+<h1 class="value">
+
+{{instance_status}}
+
+</h1>
+
+</div>
+
+
+<div class="card">
+
+<i class="fa-solid fa-expand icon"></i>
+
+<h2>Auto Scaling</h2>
+
+<h1 class="value">
+
+{{scaling_status}}
+
+</h1>
+
+</div>
+
+</div>
+
+
+<div class="graph">
+
+<h2>CPU Utilization Trend</h2>
+
+<canvas id="cpuChart"></canvas>
+
+</div>
+
+
+<script>
+
+new Chart(
+
+document.getElementById("cpuChart"),
+
+{
+
+type:"line",
+
+data:{
+
+labels:["10","11","12","1","2"],
+
+datasets:[{
+
+label:"CPU Usage",
+
+data:[10,20,15,30,{{cpu}}],
+
+borderWidth:3
+
+}]
+
+}
+
+}
+
+);
+
+</script>
+
+</body>
+
+</html>
